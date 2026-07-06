@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Matemático</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>🧪 Escape Matemático🧪</h1>
+
+    <div class="barra">
+
+        <div>
+            ❤️ Vidas:
+            <span id="vidas">3</span>
+        </div>
+
+        <div>
+            ⭐ Puntos:
+            <span id="puntos">0</span>
+        </div>
+
+        <div>
+            ⏱️ Tiempo:
+            <span id="tiempo">30</span>
+        </div>
+
+    </div>
+
+    <div class="progreso">
+
+        <p>
+            Nivel
+            <span id="nivelActual">1</span>
+            de
+            <span id="totalNiveles">10</span>
+        </p>
+
+        <progress id="barraProgreso" value="1" max="10"></progress>
+
+    </div>
+
+    <h2 id="titulo"></h2>
+
+    <p id="pregunta"></p>
+
+    <div id="opciones"></div>
+
+    <button id="btnResponder">
+        Confirmar respuesta
+    </button>
+
+    <p id="mensaje"></p>
+
+    <div id="explicacion"></div>
+
+</div>
+
+<script>
+    const preguntas = {{ preguntas|tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/juego.js') }}"></script>
+
+<audio id="sonidoCorrecto" src="/static/sonidos/sonidoCorrecto.mp3"></audio>
+<audio id="sonidoIncorrecto" src="/static/sonidos/sonidoIncorrecto.mp3"></audio>
+<audio id="sonidoGanar" src="/static/sonidos/sonidoGanar.mp3"></audio>
+</body>
+</html>
